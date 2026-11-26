@@ -82,56 +82,63 @@
         <div id="dashboard" class="view">
             <div class="top-bar">
                 <div class="avatar" onclick="showView('profile')" style="cursor: pointer;">GA</div>
-                <button class="badge-btn">Gana 50 GBP</button>
+                <div class="top-actions">
+                    <button class="pill pill-light">Gana 100 €</button>
+                    <button class="pill pill-dark">Haz más +</button>
+                </div>
             </div>
 
             <div class="balance-section">
                 <div class="balance-label">Saldo total</div>
-                <div class="balance-amount">
-                    12.232,62 EUR
-                    <span class="trend-icon"><i class="fa-solid fa-signal" aria-hidden="true"></i></span>
+                <div class="balance-row">
+                    <span class="balance-amount" id="balanceAmount" data-value="12.232,62 EUR">12.232,62 EUR</span>
+                    <button class="round-btn" onclick="toggleBalance()" title="Ocultar saldo"><i class="fa-regular fa-eye-slash" aria-hidden="true"></i></button>
+                    <button class="round-btn" title="Estadísticas"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></button>
                 </div>
             </div>
 
-            <div class="action-buttons">
-                <button class="action-btn primary">Enviar</button>
-                <button class="action-btn">Añadir dinero</button>
-                <button class="action-btn">Solicitar <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+            <div class="action-scroll">
+                <button class="pill pill-light">Enviar</button>
+                <button class="pill pill-dark">Añadir dinero</button>
+                <button class="pill pill-dark">Solicitar</button>
+                <button class="pill pill-dark"><i class="fa-solid fa-expand" aria-hidden="true"></i> Escanear</button>
             </div>
 
-            <div class="currency-grid">
-                <div class="currency-card">
-                    <div class="currency-header">
-                        <div class="currency-flag">
-                            <img src="images/united-states-of-america.png" width="24" height="24">
+            <div class="account-carousel">
+                <div class="account-card">
+                    <div class="account-tab" onclick="showView('cards')">
+                        <span>Tu tarjeta ›</span>
+                        <img src="images/wise_logo.png" alt="Wise" width="28" height="28">
+                    </div>
+                    <div class="account-body">
+                        <div class="account-title-row">
+                            <div>
+                                <div class="account-title">Cuenta principal</div>
+                                <div class="account-sub">12.232,62 € • 4 divisas</div>
+                            </div>
+                            <span class="chev">›</span>
                         </div>
-                        <div class="currency-code">USD</div>
-                    </div>
-                    <div class="currency-account">
-                        <i class="fa-solid fa-building-columns" aria-hidden="true"></i> ·· 6 2458
-                    </div>
-                    <div class="currency-amount">4062.68</div>
-                </div>
-                <div class="currency-card">
-                    <div class="currency-header">
-                        <div class="currency-flag">
-                            <img src="images/european-union.png" width="24" height="24">
+                        <div class="currency-grid-new">
+                            <div class="cur"><span class="flag"><img src="images/united-states-of-america.png" width="24" height="24"></span><span class="cur-amt">4.062,68 $</span><span class="chev">›</span></div>
+                            <div class="cur"><span class="flag">🇨🇦</span><span class="cur-amt">0,00 C$</span><span class="chev">›</span></div>
+                            <div class="cur"><span class="flag"><img src="images/european-union.png" width="24" height="24"></span><span class="cur-amt">7.560,54 €</span><span class="chev">›</span></div>
+                            <div class="cur"><span class="flag">🇲🇽</span><span class="cur-amt">0,00 Mex$</span><span class="chev">›</span></div>
                         </div>
-                        <div class="currency-code">EUR</div>
+                        <button class="account-data-btn"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Datos de cuenta</button>
                     </div>
-                    <div class="currency-account">
-                        <i class="fa-solid fa-building-columns" aria-hidden="true"></i> ·· 9 7410
-                    </div>
-                    <div class="currency-amount">7560,54</div>
+                </div>
+                <div class="account-card account-card-empty">
+                    <div class="empty-plus">+</div>
+                    <div class="account-sub">Abrir otra cuenta</div>
                 </div>
             </div>
 
-            <div class="section-header">
-                <h2 class="section-title">Transacciones</h2>
-                <button class="view-all" onclick="showView('transactions-full')">Ver todo</button>
-            </div>
+            <div class="carousel-dots"><span class="dot active"></span><span class="dot-plus">+</span></div>
 
-            <div class="transaction-list"></div>
+            <div class="tx-panel">
+                <div class="tx-title" onclick="showView('transactions-full')" style="cursor:pointer;">Transacciones ›</div>
+                <div class="transaction-list"></div>
+            </div>
 
             <div class="transfer-tools">
                 <div class="transfer-card">
@@ -735,5 +742,13 @@
     
 
     <script src="script.js"></script>
+    <script>
+        // Ocultar / mostrar el saldo total (ojito)
+        function toggleBalance() {
+            var el = document.getElementById('balanceAmount');
+            if (!el) return;
+            el.textContent = el.textContent.indexOf('•') === -1 ? '••••••' : el.dataset.value;
+        }
+    </script>
 </body>
 </html>

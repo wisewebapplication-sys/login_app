@@ -1479,3 +1479,310 @@
 .user-id strong {
     color: white;
 }
+/* =========================================================
+   DASHBOARD - LOOK NUEVO DE WISE
+   Pegar al FINAL de styles.css (pisa los estilos viejos del Inicio)
+   ========================================================= */
+
+#dashboard {
+    background: #121511;
+}
+
+/* Barra superior */
+#dashboard .top-bar {
+    margin-bottom: 28px;
+}
+
+#dashboard .avatar {
+    width: 48px;
+    height: 48px;
+    background: #2a2d29;
+    color: #81e145;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.top-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Botones tipo píldora */
+.pill {
+    border: none;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.pill-light {
+    background: #81e145;
+    color: #163300;
+}
+
+.pill-dark {
+    background: #1f3a10;
+    color: #81e145;
+}
+
+/* Saldo total */
+#dashboard .balance-label {
+    color: #e5e7eb;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.balance-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+#dashboard .balance-amount {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.round-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: #2a2d29;
+    font-size: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Acciones con scroll horizontal */
+.action-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin: 0 -24px 24px;
+    padding: 0 24px;
+    scrollbar-width: none;
+}
+
+.action-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* Carrusel de cuentas */
+.account-carousel {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 24px;
+    margin: 0 -24px;
+    padding: 0 24px;
+    scrollbar-width: none;
+}
+
+.account-carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.account-card {
+    flex: 0 0 calc(100% - 24px);
+    scroll-snap-align: start;
+    background: #1e211d;
+    border: 1px solid #2a2d29;
+    border-radius: 28px;
+    padding: 8px;
+}
+
+.account-card-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 300px;
+}
+
+.empty-plus {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #2a2d29;
+    color: #81e145;
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Pestaña verde "Tu tarjeta" con la curva abajo */
+.account-tab {
+    position: relative;
+    background: #a8e67a;
+    color: #163300;
+    border-radius: 22px 22px 0 0;
+    padding: 18px 20px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.account-tab::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -14px;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 28px;
+    background: #a8e67a;
+    border-radius: 0 0 70px 70px / 0 0 28px 28px;
+}
+
+.account-body {
+    padding: 28px 14px 14px;
+}
+
+.account-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.account-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.account-sub {
+    color: #d1d5db;
+    font-size: 15px;
+}
+
+.chev {
+    color: #9ca3af;
+    font-size: 22px;
+}
+
+.currency-grid-new {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 10px;
+    margin-bottom: 20px;
+}
+
+.cur {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.flag {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #2a2d29;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.cur-amt {
+    flex: 1;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.cur .chev {
+    font-size: 18px;
+}
+
+.account-data-btn {
+    background: #2a2d29;
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Indicador del carrusel */
+.carousel-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 16px auto 20px;
+    background: #2a2d29;
+    border-radius: 999px;
+    padding: 4px 10px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #81e145;
+}
+
+.dot-plus {
+    color: #9ca3af;
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* Panel de transacciones */
+.tx-panel {
+    background: #1e211d;
+    border: 1px solid #2a2d29;
+    border-radius: 28px;
+    padding: 20px 18px;
+}
+
+.tx-title {
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.tx-panel .transaction-list {
+    gap: 20px;
+}
+
+.tx-panel .transaction-icon {
+    width: 48px;
+    height: 48px;
+    overflow: hidden;
+}
+
+.tx-panel .transaction-name {
+    font-size: 16px;
+}
+
+.tx-panel .transaction-amount .amount-primary {
+    font-weight: 600;
+}
+
+.nav-spacer {
+    height: 96px;
+}
+
+/* Logo Wise oscuro sobre la pestaña verde */
+.account-tab img {
+    filter: brightness(0) opacity(0.82);
+}
